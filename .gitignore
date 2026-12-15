@@ -1,0 +1,12 @@
+# build outputs
+bin/
+build/
+*.o
+
+# generated data (date.txt files and outputs can be hundreds of MB)
+runs/
+date.txt
+output.txt
+
+# Python cache
+__pycache__/
