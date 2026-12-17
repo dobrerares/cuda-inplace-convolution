@@ -4,9 +4,8 @@
 
 | | |
 |---|---|
-| **Team** | _Student 1 name_ · _Student 2 name_ |
-| **Course** | _Course name / group_ |
-| **Date** | _Submission date_ |
+| **Team** | _Dobre Rares_ · _Filimon Briana_ |
+| **Course** | _Parallel and Distributed Computing / 933_ |
 | **Repository** | source code in `src/`, scripts in `scripts/`, tests in `tests/` |
 
 > **How to read this document.** Sections 1–5 are the five mandatory parts of the
