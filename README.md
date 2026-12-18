@@ -7,9 +7,12 @@ This project filters an `N × M` image `F` with a 3×3 kernel `C`, **writing the
 
 Both read `date.txt` and write `output.txt`. A verifier checks that every CUDA output is **byte-for-byte identical** to the sequential one.
 
-> 📘 **Full documentation:** [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md). It has the
-> 5 required sections (requirements, design, implementation, tests, results) and a
-> 10-point CUDA primer for beginners.
+> 📘 **Documentation for the assignment:** [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md),
+> with the 5 required sections (requirements, design, implementation, tests, results).
+>
+> 🎓 **New to CUDA?** Start with [`docs/PRIMER.md`](docs/PRIMER.md), a short explainer
+> (under 5 pages) covering the CUDA basics, the data flow and every function.
+> It is not part of the graded documentation.
 
 ---
 
@@ -76,6 +79,7 @@ Results go to `results/` (`all_runs.csv`, one CSV per test case and variant in `
 | `scripts/run_benchmarks.py` | 10 separate runs per variant, CSV logging, per-run verification |
 | `scripts/summarize.py` | arithmetic means, speedups, Markdown tables |
 | `docs/DOCUMENTATION.md` | the full project documentation |
+| `docs/PRIMER.md` | beginner primer: CUDA basics, data flow, function guide |
 
 ## `conv_cuda` options
 

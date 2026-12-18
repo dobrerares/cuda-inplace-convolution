@@ -9,40 +9,19 @@
 | **Date** | _Submission date_ |
 | **Repository** | source code in `src/`, scripts in `scripts/`, tests in `tests/` |
 
-> **How to read this document.** Sections 1–5 are the five mandatory parts of the
-> assignment. If you are new to CUDA, read the **CUDA primer** (section 0) first:
-> it explains every CUDA word used later in two or three sentences.
+> Sections 1–5 are the five mandatory parts of the assignment; section 6 is an
+> appendix with the file list and command reference.
 
 ---
 
 ## Table of contents
 
-0. [CUDA primer: the 10 ideas you need](#0-cuda-primer-the-10-ideas-you-need)
 1. [Requirements analysis](#1-requirements-analysis)
 2. [Design](#2-design)
 3. [Implementation details](#3-implementation-details)
 4. [Test cases](#4-test-cases)
 5. [Results analysis](#5-results-analysis)
 6. [Appendix: file list and command reference](#6-appendix-file-list-and-command-reference)
-
----
-
-## 0. CUDA primer: the 10 ideas you need
-
-| # | Term | What it means (in plain words) |
-|---|---|---|
-| 1 | **Host / device** | *Host* = the CPU and its RAM. *Device* = the GPU and its own memory. They are separate: data must be copied between them (or shared with *managed memory*, see 9). |
-| 2 | **Kernel** | A function marked `__global__` that runs **on the GPU**, executed by thousands of threads at once. It is started from the CPU with `kernel<<<blocks, threadsPerBlock>>>(args)`. |
-| 3 | **Thread, block, grid** | Threads are grouped into **blocks** (up to 1024 threads); blocks form the **grid**. Each thread knows its position through `threadIdx.x` (inside the block) and `blockIdx.x` (which block). This is how a thread figures out *which data it must process*. |
-| 4 | **Warp** | The GPU executes threads in groups of 32 called *warps*. Block sizes are therefore multiples of 32. |
-| 5 | **SM (Streaming Multiprocessor)** | The GPU's "cores". A GPU has tens of SMs; each SM runs several blocks at the same time. |
-| 6 | **Global memory** | The big GPU memory (GBs), visible to all threads. Slow-ish (hundreds of cycles), so accesses should be **coalesced**: neighbouring threads should read neighbouring addresses so the hardware can merge them into one transaction. |
-| 7 | **Shared memory** | A small (~48 KB per block), very fast on-chip memory, private to one block. Threads of a block use it to share data. |
-| 8 | **Constant memory** | A small read-only cached memory. Ideal for values every thread reads, like our 9 kernel coefficients. |
-| 9 | **Pinned / managed memory** | *Pinned* (page-locked) host memory can be copied to the GPU faster (`cudaMallocHost`). *Managed* (unified) memory is **one** allocation usable from both CPU and GPU; the driver moves the pages for you (`cudaMallocManaged`). |
-| 10 | **`__syncthreads()` and race conditions** | A *race condition* happens when one thread reads a value while another thread may be overwriting it, so the result depends on timing. `__syncthreads()` is a **barrier**: no thread of the block continues until all threads of the block reached it. Barriers are how we put "first everyone reads, then everyone writes" in order. There is **no** barrier between different blocks inside a kernel, but **two kernels launched one after the other** are ordered: the second starts only after the first has finished completely. |
-
-Two more words used below. **Occupancy** is how many blocks can be resident on one SM at the same time. **Thread aggregation** means one thread processes *several* elements (in a loop) instead of exactly one.
 
 ---
 
@@ -647,6 +626,7 @@ Notation: `N × M` matrix, `B` threads per block, `S` strips, `int` = 4 bytes.
 │   ├── run_benchmarks.py      10 runs per variant, CSV, verification
 │   └── summarize.py           means, speedups, Markdown tables
 ├── docs/DOCUMENTATION.md      this document
+├── docs/PRIMER.md             beginner primer (not part of the required documentation)
 ├── runs/        (generated)   date.txt, reference and output files per test case
 └── results/     (generated)   all_runs.csv, raw/*.csv, summary.csv, summary.md
 ```
